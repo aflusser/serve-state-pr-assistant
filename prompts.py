@@ -6,20 +6,30 @@ load_dotenv()
 
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
-def generate_groupme_message(event_name, event_date, location, volunteer_count, service_hours, description):
-    prompt = f"""You are writing a GroupMe announcement for a college community service club called Serve State.
-    The message should be exciting, concise, and encourage members to attend.
+def generate_groupme_message(event_name, event_date, start_time, end_time, location, max_volunteers, service_hours, description):
+    if max_volunteers:
+        capacity_line = f"- Volunteer capacity: limited to {max_volunteers} volunteers"
+    else:
+        capacity_line = "- Volunteer capacity: unlimited, all are welcome"
+
+    prompt = f"""You are a Serve State club officer writing a GroupMe announcement to recruit volunteers for an upcoming service event.
+    Write like a real student officer talking to friends in a group chat - warm, genuine, a little casual, not corporate or overly formal.
+    Avoid generic phrases like "Get ready to make a difference" or "We can't wait to see you there."
+    Vary your sentence structure so it doesn't sound templated.
     
     Event details:
     - Event name: {event_name}
     - Date: {event_date}
+    - Time: {start_time} to {end_time}
     - Location: {location}
-    - Expected volunteers {volunteer_count}
-    - Estimated service hourse: {service_hours}
+    {capacity_line}
+    - Service hours earned per volunteer: {service_hours}
     - Description: {description}
 
-    Write a short GroupMe announcement (3-5 sentences) promoting this event. Use 1-2 emojis naturally.
-    Do not use hashtags - this is GroupMe, not Instagram. End with a call to action encouraging members to sign up or show up.
+    Write a short GroupMe announcement (3-5 sentences). Use 1-2 emojis naturally, not one per sentence.
+    Do not use hashtags. Mention the service hours members will earn.
+    If capacity is limited, create light urgency about signing up soon; if unlimited, emphasize everyone is welcome.
+    End the message with exactly this line on its own, unchanged: "Sign up here: [insert sign up link here]"
     """
 
     response = client.chat.completions.create(
