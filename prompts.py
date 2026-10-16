@@ -34,7 +34,7 @@ def generate_groupme_message(event_name, event_date, start_time, end_time, locat
     """
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "user", "content": prompt}
         ]
@@ -70,7 +70,7 @@ def generate_instagram_caption(event_name, event_date, location, volunteer_count
     """
 
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {"role": "user", "content": prompt}
         ]
